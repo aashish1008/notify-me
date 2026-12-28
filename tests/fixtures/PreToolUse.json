@@ -1,0 +1,22 @@
+{
+  "session_id": "session-1",
+  "transcript_path": "/tmp/example.jsonl",
+  "cwd": "/home/user/orbit",
+  "scratchpad_dir": "/home/user/orbit",
+  "prompt_id": "3a4ba2e7-fa29-40bb-80bc-9390040f9196",
+  "permission_mode": "default",
+  "effort": {
+    "level": "medium"
+  },
+  "model": "claude-opus-5-6",
+  "context_window": {
+    "context_window_size": 1000000
+  },
+  "hook_event_name": "PreToolUse",
+  "tool_name": "Bash",
+  "tool_input": {
+    "command": "date > a.txt",
+    "description": "Write current date to a.txt"
+  },
+  "tool_use_id": "toolu_016FQbmNjKAp7SF3aFAR8Kpc"
+}

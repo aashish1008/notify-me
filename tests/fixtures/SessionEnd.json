@@ -1,0 +1,9 @@
+{
+  "session_id": "session-1",
+  "transcript_path": "/tmp/example.jsonl",
+  "cwd": "/home/user/orbit",
+  "scratchpad_dir": "/home/user/orbit",
+  "prompt_id": "6ec7e0f2-0961-48e3-b4f4-da4d67bcca3f",
+  "hook_event_name": "SessionEnd",
+  "reason": "prompt_input_exit"
+}

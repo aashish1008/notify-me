@@ -1,0 +1,10 @@
+{
+  "session_id": "session-1",
+  "transcript_path": "/tmp/example.jsonl",
+  "cwd": "/home/user/orbit",
+  "scratchpad_dir": "/home/user/orbit",
+  "prompt_id": "3a4ba2e7-fa29-40bb-80bc-9390040f9196",
+  "permission_mode": "default",
+  "hook_event_name": "UserPromptSubmit",
+  "prompt": "example prompt"
+}

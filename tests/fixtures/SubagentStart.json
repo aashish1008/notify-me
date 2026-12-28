@@ -1,0 +1,10 @@
+{
+  "session_id": "session-1",
+  "transcript_path": "/tmp/example.jsonl",
+  "cwd": "/home/user/orbit",
+  "scratchpad_dir": "/home/user/orbit",
+  "prompt_id": "9446f3d1-78d2-470b-ba2e-e978562d2d69",
+  "agent_id": "a9eec978c5f9c0746",
+  "agent_type": "general-purpose",
+  "hook_event_name": "SubagentStart"
+}

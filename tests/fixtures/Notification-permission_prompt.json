@@ -1,0 +1,10 @@
+{
+  "session_id": "session-1",
+  "transcript_path": "/tmp/example.jsonl",
+  "cwd": "/home/user/orbit",
+  "scratchpad_dir": "/home/user/orbit",
+  "prompt_id": "9106d1ec-e2ea-42ff-bc5e-b99a98b81844",
+  "hook_event_name": "Notification",
+  "message": "Claude needs your permission",
+  "notification_type": "permission_prompt"
+}
