@@ -13,7 +13,7 @@ WINDOWS_FOLDER = "/mnt/c"  # A Windows folder avoids a warning about \\wsl$ path
 
 def _run(cmd, run, log, **options):
     try:
-        return run(cmd, capture_output=True, text=True, **options)
+        return run(cmd, capture_output=True, encoding="utf-8", errors="replace", **options)
     except (OSError, subprocess.SubprocessError) as error:
         log(f"alert not shown: {type(error).__name__}")
         return None

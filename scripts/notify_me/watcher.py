@@ -9,7 +9,7 @@ from .focus import PaneView, herdr_pane, quiet_if_terminal
 from .launch import claim, ensure_running, has_work, release  # noqa: F401
 from .present import show
 
-SLEEP_GAP = 60  # A longer pause between checks means the computer slept.
+SLEEP_GAP = 60  # No single step takes this long, so a longer one means the computer slept.
 INTERRUPTED = "[Request interrupted by user"
 TAIL = 64 * 1024
 
@@ -24,7 +24,7 @@ def tick(s, now, cfg, view, transcript_mtime):
         s.last_activity, s.stall_alerted = min(transcript_mtime, now), False
     events.collect(s, now, cfg)
     for p in [p for p in s.pending if _due(p, now, cfg)]:
-        if view.status in (None, "blocked"):
+        if view.status in (None, "unknown", "blocked"):
             p.reminded = True
             s.outbox.append(alerts.still_waiting(s, p, now, cfg))
         else:
@@ -105,13 +105,26 @@ def run(store, session_id, cfg, clock=time.time, sleep=time.sleep, look=herdr_pa
     lock = claim(store, session_id)
     if lock is None:
         return
+    asleep = 0
+
+    def step(action, *args, **options):
+        """Run one slow step, noting whether the computer slept during it."""
+        nonlocal asleep
+        before = clock()
+        try:
+            return action(*args, **options)
+        finally:
+            spent = clock() - before
+            if spent > SLEEP_GAP:
+                asleep += spent
+
     try:
-        gap = 0
         while True:
             now = clock()
             with store.locked(session_id) as s:
-                if gap > SLEEP_GAP:
-                    _shift(s, gap, now)
+                if asleep:
+                    _shift(s, asleep, now)
+                    asleep = 0
                 changed = _read_transcript(s)
                 s.discard = s.ended or _claude_gone(s.claude_pid)
                 if s.discard or not has_work(s):
@@ -121,14 +134,15 @@ def run(store, session_id, cfg, clock=time.time, sleep=time.sleep, look=herdr_pa
                     lock = None
                     return
                 ask, pane = any(_due(p, now, cfg) for p in s.pending), s.herdr_pane
-            view = look(pane) if ask else PaneView()
+            view = step(look, pane) if ask else PaneView()
             with store.locked(session_id) as s:
                 ready = tick(s, now, cfg, view, changed)
             for alert in ready:
-                _deliver(store, session_id, alert, cfg, look, present, log)
-            before = clock()
-            sleep(1)
-            gap = clock() - before
+                try:
+                    step(_deliver, store, session_id, alert, cfg, look, present, log)
+                except Exception as error:  # One bad alert must not stop the rest.
+                    log(f"alert not shown: {type(error).__name__}")
+            step(sleep, 1)
     finally:
         if lock is not None:
             release(lock)

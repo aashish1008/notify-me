@@ -63,3 +63,10 @@ class PresentTest(unittest.TestCase):
     def test_nothing_available(self):
         self.assertEqual(self.show(tools=()), "failed")
         self.assertEqual(self.logs, ["notify-send is missing. Install it with: sudo apt install libnotify-bin"])
+
+    def test_unreadable_output_is_a_failure_not_a_crash(self):
+        def run(cmd, **kw):
+            kw.pop("input"), kw.pop("cwd")
+            return subprocess.run(["printf", "Acc\\350s refus\\351"], **kw)
+        result = show(Alert("e", "t", "b", False), False, True, run=run, which=lambda n: "/bin/" + n)
+        self.assertEqual(result, "failed")

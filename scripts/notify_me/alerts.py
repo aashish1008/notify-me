@@ -4,24 +4,42 @@ import re
 from .state import Alert
 
 LIMIT = 120
-_SECRET_NAME = r"[\w-]*(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)"
+SCANNED = 2000  # Hooks must stay fast, however long a command is.
+DIRECTION = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"  # Can make text read backwards.
+_SECRET_NAME = r"[\w-]{0,40}(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)"
 _VALUE = r"(?:\"[^\"]*\"|'[^']*'|[^\s\"',;&|}]+)"
 _MASKS = (
-    (re.compile(r"(://[^\s:/@]*:)[^\s@]+@"), r"\1***@"),
-    (re.compile(r"(?i)\b(bearer|basic)\s+[^\s\"']+"), r"\1 ***"),
-    (re.compile(r"\b(?:gh[a-z]_|github_pat_|sk-|xox[a-z]-|glpat-|AKIA)[\w-]{8,}"), "***"),
+    (re.compile(r"(://[^\s:/@]{0,100}:)[^\s@]+@"), r"\1***@"),
+    (re.compile(r"(?i)(authorization[\"']?\s*[:=]\s*[\"']?(?:bearer|basic)\s+)[^\s\"']+"), r"\1***"),
+    (re.compile(r"(?i)\b(bearer|basic)\s+[\w+/=.~-]{16,}"), r"\1 ***"),
+    (re.compile(r"\b(?:gh[a-z]_|github_pat_|sk_live_|sk_test_|xox[a-z]-|glpat-|AKIA)[\w-]{8,}"), "***"),
+    (re.compile(r"\bsk-(?=[\w-]{0,80}\d)[\w-]{16,}"), "***"),
+    (re.compile(r"((?:^|\s)(?:-u|--user)[\s=]+[^\s:]{1,100}:)\S+"), r"\1***"),
     (re.compile(r"(?i)(--?" + _SECRET_NAME + r")(\s+)" + _VALUE), r"\1\2***"),
     (re.compile(r"(?i)(" + _SECRET_NAME + r"[\"']?\s*[=:]\s*)" + _VALUE), r"\1***"),
+    (re.compile(r"(?i)(\b(?:\w{1,40}_)?pass=)" + _VALUE), r"\1***"),
 )
+
+
+def _shorten(text, limit):
+    return text if len(text) <= limit else text[:limit - 1] + "…"
 
 
 def clean(text, limit=LIMIT):
     """One printable line, with likely secrets masked, then shortened."""
-    text = "".join(c if c.isprintable() else " " if c.isspace() or ord(c) < 32 else "" for c in str(text))
+    text = str(text)[:SCANNED]
+    text = "".join(c if c.isprintable() else " " if c.isspace() or ord(c) < 32 else "" for c in text)
     text = " ".join(text.split())
     for pattern, replacement in _MASKS:
         text = pattern.sub(replacement, text)
-    return text if len(text) <= limit else text[:limit - 1] + "…"
+    return _shorten(text, limit)
+
+
+def folder_name(text):
+    """A folder name exactly as it is, minus characters that could disrupt the alert."""
+    text = "".join(" " if c in "\n\t" else c for c in str(text)[:SCANNED]
+                   if c in "\n\t" or (c not in DIRECTION and ord(c) >= 32 and not 127 <= ord(c) < 160))
+    return _shorten(text, LIMIT)
 
 
 def elapsed(seconds):
@@ -47,7 +65,7 @@ def tool_detail(tool, tool_input):
 def _alert(s, event, lines, cfg, **flags):
     if s.title and cfg.show_details:
         lines = lines + [f"Session: {clean(s.title)}"]
-    title = f"{clean(s.project) or 'Claude Code'} | {event}"
+    title = f"{folder_name(s.project) or 'Claude Code'} | {event}"
     return Alert(event=event, title=title, body="\n".join(lines), **flags)
 
 

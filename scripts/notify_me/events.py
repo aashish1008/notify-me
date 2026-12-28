@@ -178,6 +178,7 @@ def apply(s, event, now, cfg):
     if not _relevant(s, name, event):
         return
     s.last_activity, s.stall_alerted = now, False
+    s.prompted = s.prompted or now  # Enabled mid-session: ignore older interrupts.
     HANDLERS[name](s, event, now, cfg)
 
 

@@ -124,3 +124,12 @@ class EndToEndTest(PluginCase):
         from notify_me.events import HANDLERS
         hooks = json.loads((ROOT / "hooks/hooks.json").read_text())["hooks"]
         self.assertEqual(set(hooks), set(HANDLERS))
+
+    def test_missing_script_never_blocks_claude(self):
+        """Exit code 2 would tell Claude Code to block the action."""
+        hooks = json.loads((ROOT / "hooks/hooks.json").read_text())["hooks"]
+        self.env["CLAUDE_PLUGIN_ROOT"] = "/nowhere"
+        for name, groups in hooks.items():
+            command = groups[0]["hooks"][0]["command"]
+            r = subprocess.run(["sh", "-c", command], input="{}", env=self.env, capture_output=True, text=True)
+            self.assertEqual((name, r.returncode, r.stdout), (name, 0, ""))

@@ -134,3 +134,27 @@ class AlertsTest(unittest.TestCase):
     def test_ordinary_commands_are_untouched(self):
         for text in ("npm install", "git log --author=me", "pytest -k token_test", "ls ~/keys"):
             self.assertEqual(alerts.clean(text), text)
+
+    def test_project_names_are_exact(self):
+        for name in ("sk-learn-experiments", "Visual Basic Projects", "a  b", "In.Corp Pte. Ltd", "Projét 日本",
+                     "\u0645\u06cc\u200c\u062e", "token=demo"):
+            self.assertEqual(alerts.task_completed(session(project=name), 0, 1, CFG).title, f"{name} | Task completed")
+        self.assertEqual(alerts.task_completed(session(project="a\n\x00b\u202ec"), 0, 1, CFG).title,
+                         "a b c | Task completed".replace("b c", "bc"))
+
+    def test_ordinary_words_are_not_secrets(self):
+        for text in ("Fix basic auth flow", "Explain the bearer token flow", "sk-learn-experiments", "compass=north"):
+            self.assertEqual(alerts.clean(text), text)
+
+    def test_more_secret_forms(self):
+        for text in ("curl -u me:hunter2 https://x", "curl --user me:hunter2 x", "DB_PASS=hunter2 ./run",
+                     "sk_live_hunter2hunter2hunter2", "Authorization: Basic hunter2", "Bearer hunter2hunter2hunter2"):
+            with self.subTest(text):
+                self.assertNotIn("hunter2", alerts.clean(text))
+
+    def test_long_commands_are_quick(self):
+        import time
+        for text in ("a1" * 500_000, "-" * 1_000_000, "://a:" * 200_000, "token" * 200_000, "x " * 500_000):
+            start = time.perf_counter()
+            alerts.clean(text)
+            self.assertLess(time.perf_counter() - start, 0.1, text[:5])

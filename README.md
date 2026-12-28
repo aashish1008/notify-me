@@ -40,6 +40,7 @@ avoid double alerts.
 | In herdr, in another pane, tab or workspace | Alert |
 | In a browser or any other app | Alert |
 | Not using herdr | Always alerts, because the active terminal tab is unknown |
+| Linux desktop without Windows | Always alerts, because the front window is unknown |
 
 The 5-minute reminder always appears, because you have probably left your desk.
 
@@ -82,7 +83,7 @@ python3 notify-me/scripts/notify.py --test
 | Nothing appears during full-screen video or games | In **Settings > System > Notifications**, expand **Turn on do not disturb automatically** and clear the full-screen option. Until then, alerts wait in the notification centre |
 | Alerts are labelled "Windows PowerShell" | Expected. notify-me uses that identity so it does not have to register an app |
 | Two alerts for everything | Disable your other notification plugin |
-| No alerts at all | Restart Claude Code, then check `notify-me.log` in the `notify-me` folder under `~/.claude/plugins/data/` |
+| No alerts at all | Restart Claude Code, then check `~/.claude/plugins/data/notify-me-notify-me-plugins/notify-me.log` |
 
 ## Known limits
 
@@ -90,7 +91,11 @@ python3 notify-me/scripts/notify.py --test
 - If you approve a command that runs longer than 5 minutes, you may get one
   false reminder. herdr usually prevents this.
 - "Possible stall" cannot tell a hung command from a slow one.
-- Denying a request made by a background subagent may cause one false reminder.
+- Denying a request may occasionally cause one false reminder, mostly outside
+  herdr or when a background subagent asked.
+- If another plugin makes Claude carry on after it stops, you may see "Task
+  completed" twice.
+- Only Claude Code in a terminal sends alerts, not its IDE extensions.
 - In herdr, if you switch to another tab of the same Windows Terminal window,
   notify-me may wrongly stay quiet.
 - Scripted runs such as `claude -p` send no alerts.

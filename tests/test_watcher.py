@@ -32,6 +32,7 @@ class WatcherTest(unittest.TestCase):
         self.transcript.write_text("")
         os.utime(self.transcript, (1, 1))
         self.now, self.view, self.shown, self.script = T0, PaneView(False, "blocked"), [], []
+        self.nap_in_present, self.fail_first = 0, False
 
     def event(self, name, **changes):
         with self.store.locked("s") as s:
@@ -54,6 +55,10 @@ class WatcherTest(unittest.TestCase):
                 raise Stop
 
         def present(alert, quiet, sound, log=None):
+            if self.fail_first:
+                self.fail_first = False
+                raise RuntimeError
+            self.now, self.nap_in_present = self.now + self.nap_in_present, 0
             self.shown.append((round(self.now - T0), alert.event, quiet))
             return "shown"
         try:
@@ -202,3 +207,32 @@ class WatcherTest(unittest.TestCase):
         with mock.patch.object(watcher, "release", release):
             self.assertEqual(self.run_until(5), "exited")
         self.assertEqual(seen, ["held"])
+
+    def test_sleep_while_showing_an_alert(self):
+        """The lid closes while PowerShell is still showing the first alert."""
+        self.event("UserPromptSubmit")
+        self.event("PermissionRequest")
+        self.nap_in_present = 7200
+        self.run_until(7200 + 250)
+        self.assertEqual([e for _, e, _ in self.shown], ["Permission required"])
+
+    def test_old_interrupt_ignored_when_enabled_mid_session(self):
+        self.transcript.write_text(marker(T0 - 3600))
+        self.event("PermissionRequest")
+        self.run_until(5)
+        self.assertEqual([e for _, e, _ in self.shown], ["Permission required"])
+
+    def test_unknown_herdr_status_still_reminds(self):
+        self.view = PaneView(False, "unknown")
+        self.event("UserPromptSubmit")
+        self.event("PermissionRequest")
+        self.run_until(310)
+        self.assertEqual(self.of("Still waiting"), [300])
+
+    def test_one_failing_alert_does_not_stop_the_rest(self):
+        self.event("UserPromptSubmit")
+        self.event("PermissionRequest")
+        self.event("PermissionRequest", agent_id="a")
+        self.fail_first = True
+        self.assertEqual(self.run_until(5), "running")
+        self.assertEqual([e for _, e, _ in self.shown], ["Permission required"])
