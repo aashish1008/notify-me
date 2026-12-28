@@ -44,7 +44,7 @@ def _end_task(s):
 
 
 def _prompt(s, event, now, cfg):
-    s.completing = None
+    s.completing, s.ended, s.prompted = None, False, now
     if not str(event.get("prompt", "")).startswith(AUTOMATIC_PROMPT):
         s.pending = []
     if s.task_started is None:

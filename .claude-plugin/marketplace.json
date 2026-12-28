@@ -1,0 +1,14 @@
+{
+  "name": "notify-me-plugins",
+  "owner": {
+    "name": "notify-me"
+  },
+  "description": "Marketplace for the notify-me plugin",
+  "plugins": [
+    {
+      "name": "notify-me",
+      "source": "./",
+      "description": "Desktop alerts when Claude Code finishes, needs you or may be stuck. Stays quiet while you are watching."
+    }
+  ]
+}

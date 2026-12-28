@@ -1,0 +1,49 @@
+{
+  "name": "notify-me",
+  "version": "0.1.0",
+  "description": "Desktop alerts when Claude Code finishes, needs you or may be stuck. Stays quiet while you are watching.",
+  "author": {
+    "name": "notify-me contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "notifications",
+    "wsl",
+    "windows",
+    "herdr"
+  ],
+  "userConfig": {
+    "reminder_minutes": {
+      "type": "number",
+      "title": "Reminder (minutes)",
+      "description": "Remind you once if Claude has waited this long. 0 turns it off.",
+      "default": 5,
+      "min": 0
+    },
+    "stall_minutes": {
+      "type": "number",
+      "title": "Stall alert (minutes)",
+      "description": "Alert once after this long without activity. 0 turns it off.",
+      "default": 10,
+      "min": 0
+    },
+    "subagent_alerts": {
+      "type": "boolean",
+      "title": "Subagent alerts",
+      "description": "Alert each time a subagent completes.",
+      "default": true
+    },
+    "sound": {
+      "type": "boolean",
+      "title": "Sound",
+      "description": "Play a sound with each alert.",
+      "default": true
+    },
+    "show_details": {
+      "type": "boolean",
+      "title": "Show details",
+      "description": "Include commands, file names, task descriptions and session titles.",
+      "default": true
+    }
+  }
+}

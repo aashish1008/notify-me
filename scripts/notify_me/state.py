@@ -62,6 +62,13 @@ class Session:
     stall_alerted: bool = False
     ended: bool = False
     transcript_offset: "int | None" = None
+    prompted: float = 0.0
+
+    discard = False  # Not saved: set it to delete the session instead of saving it.
+
+
+def _encode(session):
+    return json.dumps(asdict(session))
 
 
 def _decode(session_id, text):
@@ -92,8 +99,12 @@ class SessionStore:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX)
             session = self._load(session_id)
+            before = _encode(session) if self.path(session_id).exists() else None
             yield session
-            self._save(session_id, session)
+            if session.discard:
+                self.delete(session_id)
+            elif _encode(session) != before:
+                self._save(session_id, session)
         finally:
             os.close(lock)
 
@@ -107,7 +118,7 @@ class SessionStore:
         temp = self.path(session_id, ".tmp")
         fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(asdict(session), f)
+            f.write(_encode(session))
         os.replace(temp, self.path(session_id))
 
     def delete(self, session_id):

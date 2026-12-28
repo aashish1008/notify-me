@@ -19,8 +19,10 @@ def _run(cmd, run, log, **options):
         return None
 
 
-def _windows(powershell, alert, quiet, sound, run, log):
+def _windows(powershell, alert, quiet, sound, run, log, test):
     data = {"title": alert.title, "body": alert.body, "check": quiet, "sound": sound, "needsUser": alert.needs_user}
+    if test:
+        data["test"] = True
     # Base64 has no quotes, so alert text can never become part of the script.
     payload = base64.b64encode(json.dumps(data).encode()).decode()
     reply = _run([powershell, "-NoProfile", "-NonInteractive", "-Command", "-"], run, log, timeout=20,
@@ -28,7 +30,7 @@ def _windows(powershell, alert, quiet, sound, run, log):
                  cwd=WINDOWS_FOLDER if os.path.isdir(WINDOWS_FOLDER) else None)
     words = reply.stdout.split() if reply else []
     if words and words[-1] in ("shown", "quiet"):
-        return words[-1]
+        return " ".join(words[-1:] + words[:-1])
     log("alert not shown: PowerShell reported no result")
     return "failed"
 
@@ -40,10 +42,12 @@ def _linux(notify_send, alert, run, log):
     return "shown" if reply and reply.returncode == 0 else "failed"
 
 
-def show(alert, quiet_if_terminal, sound, run=subprocess.run, which=shutil.which, log=lambda message: None):
+def show(alert, quiet_if_terminal, sound, run=subprocess.run, which=shutil.which, log=lambda message: None,
+         test=False):
+    """Returns shown, quiet or failed. A test also names the front window."""
     powershell = which("powershell.exe")
     if powershell:
-        return _windows(powershell, alert, quiet_if_terminal, sound, run, log)
+        return _windows(powershell, alert, quiet_if_terminal, sound, run, log, test)
     notify_send = which("notify-send")
     if notify_send:
         return _linux(notify_send, alert, run, log)

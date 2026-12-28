@@ -88,3 +88,14 @@ class StateTest(unittest.TestCase):
         os.utime(self.store.path("s"), (1_000_000, 1_000_000))
         self.store.sweep(1_000_000)
         self.assertTrue(self.store.path("s", ".lock").exists())
+
+    def test_unchanged_session_is_not_rewritten(self):
+        with self.store.locked("s") as s:
+            s.project = "p"
+        os.utime(self.store.path("s"), (1, 1))
+        with self.store.locked("s"):
+            pass
+        self.assertEqual(self.store.path("s").stat().st_mtime, 1)
+        with self.store.locked("s") as s:
+            s.project = "q"
+        self.assertGreater(self.store.path("s").stat().st_mtime, 1)

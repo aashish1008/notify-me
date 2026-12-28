@@ -3,7 +3,7 @@
 & {
     $data = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($payload)) | ConvertFrom-Json
     $front = ''
-    if ($data.check) {
+    if ($data.check -or $data.test) {
         try {
             Add-Type -Namespace NotifyMe -Name Win -MemberDefinition '[DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow(); [DllImport("user32.dll")] public static extern int GetWindowThreadProcessId(IntPtr h, out int p);'
             $id = 0
@@ -11,7 +11,8 @@
             $front = (Get-Process -Id $id).ProcessName
         } catch { $front = '' }
     }
-    if (@('WindowsTerminal', 'wezterm-gui', 'alacritty', 'conhost', 'mintty') -contains $front) { 'quiet'; return }
+    if ($data.test) { "(front window: $front)" }
+    elseif (@('WindowsTerminal', 'wezterm-gui', 'alacritty', 'conhost', 'mintty') -contains $front) { 'quiet'; return }
     try {
         [void][Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime]
         $xml = [Windows.UI.Notifications.ToastNotificationManager]::GetTemplateContent([Windows.UI.Notifications.ToastTemplateType]::ToastText02)
