@@ -27,6 +27,7 @@ class Subagent:
     description: "str | None"
     running: bool
     started: float
+    background: bool = False
 
 
 @dataclass
