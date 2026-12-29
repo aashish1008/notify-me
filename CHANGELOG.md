@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (29/12/2026)
 
 - Alerts when a subagent or task completes, a task fails, or Claude needs a
   permission, an answer or a plan approval

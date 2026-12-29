@@ -25,7 +25,7 @@ You need Claude Code and Python 3.10 or later. On a Linux desktop without
 Windows, also run `sudo apt install libnotify-bin`.
 
 ```bash
-claude plugin marketplace add YOUR_GITHUB_USERNAME/notify-me
+claude plugin marketplace add aashish1008/notify-me
 claude plugin install notify-me@notify-me-plugins
 ```
 
@@ -73,7 +73,7 @@ claude plugin marketplace remove notify-me-plugins
 Show a test alert and see what was detected:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/notify-me.git
+git clone https://github.com/aashish1008/notify-me.git
 python3 notify-me/scripts/notify.py --test
 ```
 
