@@ -9,7 +9,6 @@
 <p align="center">
   <a href="https://github.com/aashish1008/notify-me/actions/workflows/checks.yml"><img alt="checks" src="https://github.com/aashish1008/notify-me/actions/workflows/checks.yml/badge.svg?branch=main"></a>
   <a href="CHANGELOG.md"><img alt="version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-fe8019"></a>
-  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-b8bb26"></a>
   <img alt="platform: WSL 2 and Linux" src="https://img.shields.io/badge/platform-WSL%202%20%7C%20Linux-83a598">
 </p>
 
@@ -162,7 +161,3 @@ claude --plugin-dir .
 Tests use temporary folders and never show a real alert. See
 [docs/manual-checklist.md](docs/manual-checklist.md) for the checks that need a
 real Windows desktop.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
