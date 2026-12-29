@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 296" role="img" aria-label="Four example alerts: permission required, subagent completed, task completed and possible stall">
+<rect width="860" height="296" rx="18" fill="#1d2021"/>
+<g font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+<g transform="translate(16 18)"><rect width="408" height="124" rx="10" fill="#32302f" stroke="#504945"/><rect x="0" y="14" width="4" height="96" rx="2" fill="#fabd2f"/><g transform="translate(18 13) scale(0.75)" fill="#fabd2f"><path d="M12 2a1.6 1.6 0 0 0-1.6 1.6v.7A6.5 6.5 0 0 0 5.5 10.600v4.200L3.600 17.300c-.5.7 0 1.700.9 1.700h15c.9 0 1.400-1 .9-1.700L18.500 14.800v-4.200a6.500 6.500 0 0 0-4.900-6.300v-.7A1.600 1.600 0 0 0 12 2z"/><path d="M9.500 20.300a2.600 2.600 0 0 0 5 0z"/></g><text x="44" y="27" font-size="13" fill="#a89984">Windows PowerShell</text><text x="20" y="59" font-size="18" font-weight="600" fill="#ebdbb2">my-app | Permission required</text>
+<text x="20" y="83" font-size="15" fill="#a89984">Tool: Bash | Command: npm install</text>
+</g>
+<g transform="translate(436 18)"><rect width="408" height="124" rx="10" fill="#32302f" stroke="#504945"/><rect x="0" y="14" width="4" height="96" rx="2" fill="#83a598"/><g transform="translate(18 13) scale(0.75)" fill="#83a598"><path d="M12 2a1.6 1.6 0 0 0-1.6 1.6v.7A6.5 6.5 0 0 0 5.5 10.600v4.200L3.600 17.300c-.5.7 0 1.700.9 1.700h15c.9 0 1.400-1 .9-1.700L18.500 14.800v-4.200a6.500 6.500 0 0 0-4.900-6.300v-.7A1.600 1.600 0 0 0 12 2z"/><path d="M9.500 20.300a2.600 2.600 0 0 0 5 0z"/></g><text x="44" y="27" font-size="13" fill="#a89984">Windows PowerShell</text><text x="20" y="59" font-size="18" font-weight="600" fill="#ebdbb2">my-app | Subagent completed</text>
+<text x="20" y="83" font-size="15" fill="#a89984">Task: Research tools</text>
+<text x="20" y="105" font-size="15" fill="#a89984">Progress: 1/2 subagents | Elapsed: 4m 12s</text>
+</g>
+<g transform="translate(16 154)"><rect width="408" height="124" rx="10" fill="#32302f" stroke="#504945"/><rect x="0" y="14" width="4" height="96" rx="2" fill="#b8bb26"/><g transform="translate(18 13) scale(0.75)" fill="#b8bb26"><path d="M12 2a1.6 1.6 0 0 0-1.6 1.6v.7A6.5 6.5 0 0 0 5.5 10.600v4.200L3.600 17.300c-.5.7 0 1.700.9 1.700h15c.9 0 1.400-1 .9-1.700L18.500 14.800v-4.200a6.500 6.500 0 0 0-4.900-6.300v-.7A1.600 1.600 0 0 0 12 2z"/><path d="M9.500 20.300a2.600 2.600 0 0 0 5 0z"/></g><text x="44" y="27" font-size="13" fill="#a89984">Windows PowerShell</text><text x="20" y="59" font-size="18" font-weight="600" fill="#ebdbb2">my-app | Task completed</text>
+<text x="20" y="83" font-size="15" fill="#a89984">Subagents: 2/2 | Elapsed: 9m 03s</text>
+</g>
+<g transform="translate(436 154)"><rect width="408" height="124" rx="10" fill="#32302f" stroke="#504945"/><rect x="0" y="14" width="4" height="96" rx="2" fill="#fb4934"/><g transform="translate(18 13) scale(0.75)" fill="#fb4934"><path d="M12 2a1.6 1.6 0 0 0-1.6 1.6v.7A6.5 6.5 0 0 0 5.5 10.600v4.200L3.600 17.300c-.5.7 0 1.700.9 1.700h15c.9 0 1.400-1 .9-1.700L18.500 14.800v-4.200a6.500 6.500 0 0 0-4.900-6.300v-.7A1.600 1.600 0 0 0 12 2z"/><path d="M9.500 20.300a2.600 2.600 0 0 0 5 0z"/></g><text x="44" y="27" font-size="13" fill="#a89984">Windows PowerShell</text><text x="20" y="59" font-size="18" font-weight="600" fill="#ebdbb2">my-app | Possible stall</text>
+<text x="20" y="83" font-size="15" fill="#a89984">No activity for 10m | Running: npm test</text>
+</g>
+</g></svg>

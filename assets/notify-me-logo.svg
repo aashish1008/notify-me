@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" role="img" aria-label="notify-me: desktop alerts for Claude Code">
+<rect width="860" height="200" rx="18" fill="#1d2021"/>
+<g transform="translate(80 0)">
+<circle cx="150" cy="100" r="56" fill="#32302f"/>
+<g transform="translate(114 64) scale(3)" fill="#fe8019"><path d="M12 2a1.6 1.6 0 0 0-1.6 1.6v.7A6.5 6.5 0 0 0 5.5 10.600v4.200L3.600 17.300c-.5.7 0 1.700.9 1.700h15c.9 0 1.400-1 .9-1.700L18.500 14.800v-4.200a6.500 6.500 0 0 0-4.900-6.300v-.7A1.600 1.600 0 0 0 12 2z"/><path d="M9.500 20.300a2.600 2.600 0 0 0 5 0z"/></g>
+<circle cx="181" cy="69" r="13" fill="#b8bb26" stroke="#32302f" stroke-width="5"/>
+<g font-family="'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif"><text x="238" y="106" font-size="62" font-weight="700" fill="#ebdbb2">notify-me</text>
+<text x="241" y="146" font-size="23" fill="#a89984">Step away. Claude will call you back.</text></g>
+</g>
+</svg>
