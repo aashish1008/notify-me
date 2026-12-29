@@ -155,6 +155,6 @@ class AlertsTest(unittest.TestCase):
     def test_long_commands_are_quick(self):
         import time
         for text in ("a1" * 500_000, "-" * 1_000_000, "://a:" * 200_000, "token" * 200_000, "x " * 500_000):
-            start = time.perf_counter()
+            start = time.process_time()  # Not clock time: other test files run at the same moment.
             alerts.clean(text)
-            self.assertLess(time.perf_counter() - start, 0.1, text[:5])
+            self.assertLess(time.process_time() - start, 0.1, text[:5])

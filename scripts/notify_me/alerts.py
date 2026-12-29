@@ -6,7 +6,7 @@ from .state import Alert
 LIMIT = 120
 SCANNED = 2000  # Hooks must stay fast, however long a command is.
 DIRECTION = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"  # Can make text read backwards.
-_SECRET_NAME = r"[\w-]{0,40}(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)"
+_SECRET_NAME = r"(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)"
 _VALUE = r"(?:\"[^\"]*\"|'[^']*'|[^\s\"',;&|}]+)"
 _MASKS = (
     (re.compile(r"(://[^\s:/@]{0,100}:)[^\s@]+@"), r"\1***@"),
@@ -15,7 +15,7 @@ _MASKS = (
     (re.compile(r"\b(?:gh[a-z]_|github_pat_|sk_live_|sk_test_|xox[a-z]-|glpat-|AKIA)[\w-]{8,}"), "***"),
     (re.compile(r"\bsk-(?=[\w-]{0,80}\d)[\w-]{16,}"), "***"),
     (re.compile(r"((?:^|\s)(?:-u|--user)[\s=]+[^\s:]{1,100}:)\S+"), r"\1***"),
-    (re.compile(r"(?i)(--?" + _SECRET_NAME + r")(\s+)" + _VALUE), r"\1\2***"),
+    (re.compile(r"(?i)(?<!-)(-[\w-]{0,41}" + _SECRET_NAME + r")(\s+)" + _VALUE), r"\1\2***"),
     (re.compile(r"(?i)(" + _SECRET_NAME + r"[\"']?\s*[=:]\s*)" + _VALUE), r"\1***"),
     (re.compile(r"(?i)(\b(?:\w{1,40}_)?pass=)" + _VALUE), r"\1***"),
 )
